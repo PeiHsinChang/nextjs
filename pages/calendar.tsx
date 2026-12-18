@@ -17,6 +17,32 @@ function MonthCalendar() {
   const monthLength = new Date(year, month + 1, 0).getDate();
   const weeks = Math.ceil((leadingDays + monthLength) / 7);
 
+  const firstCellDay = 1 - leadingDays;
+  const todayLabel = today.toDateString();
+
+  function renderWeek(week: number) {
+    return (
+      <tr key={week}>
+        {Array.from({ length: 7 }, (_, weekday) => {
+          const offset = week * 7 + weekday;
+          const date = new Date(year, month, firstCellDay + offset);
+          const isToday = date.toDateString() === todayLabel;
+          const isAdjacentMonth = date.getMonth() !== month;
+
+          return (
+            <td
+              key={weekday}
+              aria-current={isToday ? "date" : undefined}
+              className={isAdjacentMonth ? styles.adjacent : undefined}
+            >
+              {date.getDate()}
+            </td>
+          );
+        })}
+      </tr>
+    );
+  }
+
   return (
     <table className={styles.calendar}>
       <caption>
@@ -27,22 +53,7 @@ function MonthCalendar() {
         </div>
       </caption>
       <thead><tr>{Array.from("日一二三四五六", day => <th scope="col" key={day}>{day}</th>)}</tr></thead>
-      <tbody>
-        {Array.from({ length: weeks }, (_, week) => (
-          <tr key={week}>
-            {Array.from({ length: 7 }, (_, weekday) => {
-              const date = new Date(year, month, week * 7 + weekday + 1 - leadingDays);
-              const isToday = date.toDateString() === today.toDateString();
-              return (
-                <td key={weekday} aria-current={isToday ? "date" : undefined}
-                  className={date.getMonth() === month ? undefined : styles.adjacent}>
-                  {date.getDate()}
-                </td>
-              );
-            })}
-          </tr>
-        ))}
-      </tbody>
+      <tbody>{Array.from({ length: weeks }, (_, week) => renderWeek(week))}</tbody>
     </table>
   );
 }
