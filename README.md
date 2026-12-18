@@ -36,13 +36,14 @@ yarn build
 
 ## 路由一覽
 
-目前使用 Next.js Pages Router，共有 11 個頁面路由與 3 個 API 路由。啟動 `yarn dev` 後，以 `http://localhost:3005` 加上以下路徑即可存取。路徑大小寫請與表格一致。
+目前使用 Next.js Pages Router。啟動 `yarn dev` 後，以 `http://localhost:3005` 加上以下路徑即可存取。路徑大小寫請與表格一致。
 
 ### 頁面路由
 
 | 路由 | 功能 | 對應檔案 |
 | --- | --- | --- |
 | `/` | 預設首頁、裝置方向感測測試 | [pages/index.js](pages/index.js) |
+| `/calendar` | 當月月曆，標示今天及相鄰月份日期 | [pages/calendar.tsx](pages/calendar.tsx) |
 | `/home` | 電影院首頁 | [pages/home.js](pages/home.js) |
 | `/cardGame` | 翻牌配對遊戲 | [pages/cardGame.js](pages/cardGame.js) |
 | `/logicQuestions` | 問答小遊戲 | [pages/logicQuestions.js](pages/logicQuestions.js) |

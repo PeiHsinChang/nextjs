@@ -29,6 +29,7 @@ const pageGroups = [
   {
     title: "網頁工具與示範",
     pages: [
+      { href: "/calendar", title: "月曆" },
       { href: "/qrcode", title: "QR Code 產生器" },
       { href: "/reCAPTCHA", title: "reCAPTCHA 驗證" },
       { href: "/intersectionObserver", title: "Intersection Observer 示範" },
